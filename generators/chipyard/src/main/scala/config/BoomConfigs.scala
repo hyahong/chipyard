@@ -44,6 +44,14 @@ class MegaBoomNoUARTConfig extends Config(
   new chipyard.config.WithNoUART ++
   new MegaBoomV3Config)
 
+class MegaSDMBoomNoUARTConfig extends Config(
+  new boom.v3.common.WithBoomSDM ++
+  new MegaBoomNoUARTConfig)
+
+class MegaSDMPMUBoomNoUARTConfig extends Config(
+  new boom.v3.common.WithTilePMU() ++
+  new MegaSDMBoomNoUARTConfig)
+
 class DualSmallBoomV3Config extends Config(
   new boom.v3.common.WithNSmallBooms(2) ++                          // 2 boom cores
   new chipyard.config.AbstractConfig)
