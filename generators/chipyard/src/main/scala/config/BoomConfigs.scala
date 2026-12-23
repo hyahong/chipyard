@@ -38,6 +38,12 @@ class MegaBoomV3Config extends Config(
   new chipyard.config.WithSystemBusWidth(128) ++
   new chipyard.config.AbstractConfig)
 
+// SLASH can return interleaved DDR read bursts on the UART-free ChipTop interface.
+class MegaBoomNoUARTConfig extends Config(
+  new freechips.rocketchip.subsystem.WithAXI4MemDeinterleaver ++
+  new chipyard.config.WithNoUART ++
+  new MegaBoomV3Config)
+
 class DualSmallBoomV3Config extends Config(
   new boom.v3.common.WithNSmallBooms(2) ++                          // 2 boom cores
   new chipyard.config.AbstractConfig)
